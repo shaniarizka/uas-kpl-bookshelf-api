@@ -1,152 +1,132 @@
-# Bookshelf API
+# Bookshelf API - UAS Kualitas Perangkat Lunak
 
-API sederhana untuk manajemen buku menggunakan Hapi Framework. Proyek ini dibuat untuk memenuhi submission kelas Back-End di Dicoding.
+## Deskripsi
 
-## Fitur Utama
+Bookshelf API merupakan aplikasi backend berbasis Node.js dan Hapi Framework yang digunakan untuk mengelola data buku. API ini menyediakan fitur CRUD (Create, Read, Update, Delete) serta endpoint tambahan untuk pengecekan status server dan perhitungan jumlah buku.
 
-- ✅ Menambahkan buku baru
-- ✅ Menampilkan seluruh buku
-- ✅ Menampilkan detail buku
-- ✅ Mengubah data buku
-- ✅ Menghapus buku
-- ✅ Filter buku berdasarkan:
-  - Nama buku
-  - Status sedang dibaca
-  - Status selesai dibaca
+Pengujian API dilakukan menggunakan Postman sebagai bagian dari Ujian Akhir Semester (UAS) Praktikum Kualitas Perangkat Lunak.
 
-## Persyaratan Sistem
+## Teknologi yang Digunakan
 
-- Node.js (versi LTS 18.13.0 atau lebih baru)
-- npm (Node Package Manager)
-- Port 9000 harus tersedia
+* Node.js
+* Hapi Framework
+* NanoID
+* Postman
 
-## Cara Instalasi
+## Menjalankan Project
 
-1. Clone repositori ini ke komputer Anda
-2. Buka terminal dan masuk ke direktori proyek
-3. Install semua dependensi yang diperlukan:
+Clone repository:
+
+```bash
+git clone <repository-url>
+```
+
+Masuk ke folder project:
+
+```bash
+cd bookshelf-api
+```
+
+Install dependency:
+
 ```bash
 npm install
 ```
 
-## Cara Penggunaan
+Jalankan server:
 
-1. Jalankan server dalam mode production:
 ```bash
 npm run start
 ```
 
-2. Untuk pengembangan (dengan fitur auto-reload):
-```bash
-npm run start-dev
+Server akan berjalan pada:
+
+```text
+http://localhost:9000
 ```
 
-3. Periksa kualitas kode dengan ESLint:
-```bash
-npm run lint
+## Endpoint API
+
+### Menambahkan Buku
+
+```http
+POST /books
 ```
 
-Server akan berjalan di `http://localhost:9000`
+### Mendapatkan Semua Buku
 
-## Dokumentasi API
+```http
+GET /books
+```
 
-### 1. Menambahkan Buku Baru
-- **URL** : `/books`
-- **Method** : `POST`
-- **Request Body** :
+### Mendapatkan Detail Buku
+
+```http
+GET /books/{bookId}
+```
+
+### Memperbarui Buku
+
+```http
+PUT /books/{bookId}
+```
+
+### Menghapus Buku
+
+```http
+DELETE /books/{bookId}
+```
+
+## Endpoint Tambahan
+
+### Health Check
+
+Digunakan untuk memastikan server berjalan dengan baik.
+
+```http
+GET /health
+```
+
+Contoh Response:
+
 ```json
 {
-    "name": "string",
-    "year": "number",
-    "author": "string",
-    "summary": "string",
-    "publisher": "string",
-    "pageCount": "number",
-    "readPage": "number",
-    "reading": "boolean"
+  "status": "success",
+  "message": "API berjalan dengan baik"
 }
 ```
 
-### 2. Mendapatkan Seluruh Buku
-- **URL** : `/books`
-- **Method** : `GET`
-- **Query Parameters** (opsional):
-  - `name` : Filter berdasarkan nama buku
-  - `reading` : Filter buku yang sedang dibaca (0/1)
-  - `finished` : Filter buku yang sudah selesai (0/1)
+### Menghitung Jumlah Buku
 
-### 3. Mendapatkan Detail Buku
-- **URL** : `/books/{bookId}`
-- **Method** : `GET`
+Digunakan untuk menampilkan jumlah buku yang tersimpan pada sistem.
 
-### 4. Mengubah Data Buku
-- **URL** : `/books/{bookId}`
-- **Method** : `PUT`
-- **Request Body** : (sama seperti menambahkan buku)
-
-### 5. Menghapus Buku
-- **URL** : `/books/{bookId}`
-- **Method** : `DELETE`
-
-## Struktur Proyek
-
-```
-bookshelf-api/
-├── src/
-│   ├── server.js    # Konfigurasi dan inisialisasi server
-│   ├── routes.js    # Definisi rute API
-│   ├── handler.js   # Fungsi handler untuk setiap endpoint
-│   └── books.js     # Penyimpanan data buku dalam memori
-├── .eslintrc.json   # Konfigurasi ESLint
-├── package.json     # Konfigurasi proyek dan dependensi
-└── README.md        # Dokumentasi proyek
+```http
+GET /books/count
 ```
 
-## Aturan Validasi
+Contoh Response:
 
-1. **Nama Buku**
-   - Wajib diisi
-   - Tidak boleh kosong
-
-2. **Halaman Baca (readPage)**
-   - Tidak boleh lebih besar dari jumlah halaman (pageCount)
-   - Jika lebih besar, permintaan akan gagal
-
-3. **ID Buku**
-   - Harus valid untuk operasi GET, PUT, dan DELETE
-   - Jika tidak ditemukan, permintaan akan gagal
-
-## Format Response
-
-### Response Sukses
 ```json
 {
-    "status": "success",
-    "message": "Pesan sukses",
-    "data": {
-        // Data yang diminta
-    }
+  "status": "success",
+  "data": {
+    "totalBooks": 5
+  }
 }
 ```
 
-### Response Gagal
-```json
-{
-    "status": "fail",
-    "message": "Pesan error yang menjelaskan kenapa permintaan gagal"
-}
-```
+## Pengujian
 
-## Dependensi Utama
+Pengujian API dilakukan menggunakan Postman dengan skenario:
 
-- **@hapi/hapi**: Framework HTTP untuk Node.js
-- **nanoid**: Pembuat ID unik
-- **nodemon**: (dev) Auto-reload untuk pengembangan
-- **eslint**: (dev) Penjaga kualitas kode
+* POST /books (Berhasil)
+* GET /books (Berhasil)
+* GET /books/{id} (Berhasil)
+* PUT /books/{id} (Berhasil)
+* DELETE /books/{id} (Berhasil)
+* POST /books (Gagal - Validasi)
+* GET /books/{id} (Gagal - Data Tidak Ditemukan)
+* GET /health
+* GET /books/count
 
-## Catatan Penting
 
-- Server berjalan di port 9000 (wajib untuk submission)
-- Data disimpan dalam memori (akan hilang jika server di-restart)
-- Menggunakan ESLint dengan konfigurasi Airbnb-base
-- CORS diaktifkan untuk semua origin 

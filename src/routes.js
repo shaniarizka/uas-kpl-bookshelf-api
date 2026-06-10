@@ -20,6 +20,8 @@ const {
   getBookByIdHandler,
   editBookByIdHandler,
   deleteBookByIdHandler,
+  getHealthCheck,
+  getBooksCountHandler,
 } = require("./handler");
 
 const routes = [
@@ -48,6 +50,16 @@ const routes = [
     path: "/books/{bookId}",
     handler: deleteBookByIdHandler,
   },
+  {
+    method: "GET",
+    path: "/health",
+    handler: getHealthCheck,
+  },
+  {
+    method: "GET",
+    path: "/books/count",
+    handler: getBooksCountHandler,
+  }
 ];
 
 module.exports = routes;

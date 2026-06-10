@@ -288,10 +288,35 @@ const deleteBookByIdHandler = (request, h) => {
   return response;
 };
 
+const getHealthCheck = (request, h) => ({
+  status: "success",
+  message: "API berjalan dengan baik",
+});
+
+const getBooksCountHandler = (request, h) => {
+  const totalBooks = books.length;
+  const totalReading = books.filter((book) => book.reading).length;
+  const totalFinished = books.filter((book) => book.finished).length;
+
+  const response = h.response({
+    status: "success",
+    data: {
+      totalBooks,
+      totalReading,
+      totalFinished,
+    },
+  });
+
+  response.code(200);
+  return response;
+};
+
 module.exports = {
   addBookHandler,
   getAllBooksHandler,
   getBookByIdHandler,
   editBookByIdHandler,
   deleteBookByIdHandler,
+  getHealthCheck,
+  getBooksCountHandler,
 };
